@@ -16,32 +16,32 @@ int main(int argc, char** argv) {
 	int flags = 0;
 	int base = 100;
 
-	for (int i = 1; i < argc; i++) {
-		if (argv[i][0] == '-') {
-			/*if (!strcmp(argv[i], "-i") || !strcmp(argv[i], "--interactive")) {
-				interactive = 1;
-			}
-			if (!strcmp(argv[i], "-o") || !strcmp(argv[i], "--character-output")) {
-				character_output = 1;
-			}
-			else if (!strcmp(argv[i], "-b")) {
-				++i;
-				if (i >= argc)
-					fputs("no base specified", stderr);
-				else base = strtoul(argv[i], NULL, 10);
-			}*/
-		}
-		else {
-			input = argv[i];
-		}
-	}
+	//for (int i = 1; i < argc; i++) {
+	//	if (argv[i][0] == '-') {
+	//		if (!strcmp(argv[i], "-i") || !strcmp(argv[i], "--interactive")) {
+	//			interactive = 1;
+	//		}
+	//		if (!strcmp(argv[i], "-o") || !strcmp(argv[i], "--character-output")) {
+	//			character_output = 1;
+	//		}
+	//		else if (!strcmp(argv[i], "-b")) {
+	//			++i;
+	//			if (i >= argc)
+	//				fputs("no base specified", stderr);
+	//			else base = strtoul(argv[i], NULL, 10);
+	//		}
+	//	}
+	//	else {
+	//		input = argv[i];
+	//	}
+	//}
 
-	if (!input) {
+	if (argc == 1) {
 		fputs("no input file", stderr);
 		exit(1);
 	}
 
-	FILE* file = fopen(input, "rb");
+	FILE* file = fopen(argv[1], "rb");
 	if (!file) {
 		fputs("input file does not exist", stderr);
 		goto end;

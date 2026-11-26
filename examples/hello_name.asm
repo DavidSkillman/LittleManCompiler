@@ -1,4 +1,4 @@
-// Must be run with base 200 and -i -o
+// Must be compiled with: -I -O -b 200
 // Made for Windows; may not work on other systems
 
 print   lda qstion
